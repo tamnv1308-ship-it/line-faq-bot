@@ -13,6 +13,16 @@ LINE FAQ BOT
 
 ## Kênh Telegram cho CO
 
+### Tra cứu Google Sheets trên Telegram
+
+Trong các chat đã được BOT cho phép, dùng `!demo` hoặc `/demo` (cũng hỗ trợ
+`/demo@mitdatbot` trong nhóm). Các từ khóa khác đọc từ tab FAQ hiện có, cột A
+là từ khóa và cột B là nội dung; bản lưu tự được đọc lại sau tối đa 5 phút.
+`/faq` xem hướng dẫn. ADM hiện có dùng `/list` để xem từ khóa và `/reload`
+để đọc lại ngay. Dùng `/faq co` để xem mục FAQ `co`; `/co <mã CO>` vẫn tra
+lịch sử CO như trước. Không thêm quyền, khởi động worker, tạo CO hay bật lại
+các thông báo tự động từ lệnh FAQ.
+
 Phần kết nối Telegram đã được bổ sung nhưng mặc định chưa bật. LIFF vẫn dùng đăng nhập LINE và cùng dữ liệu hàng chờ/giỏ nháp. Khi bot Telegram đã cấu hình, vào **Kết nối Telegram** trên LIFF để liên kết và xác nhận chính tài khoản của mình. Quyền của Tâm, ADM và thành viên giữ nguyên.
 
 Xem `bao_tri/TELEGRAM.md` để cấu hình, kiểm tra webhook, chuyển nhận yêu cầu mới và quay lại LINE. Không đưa token vào mã nguồn hoặc tin nhắn.

@@ -29,7 +29,10 @@ jobs:
           bao_tri.kiem_thu.test_reload_barrier
           bao_tri.kiem_thu.test_idle_status_settle
           bao_tri.kiem_thu.test_submit_capture
-          bao_tri.kiem_thu.test_mwg_result_contract -q
+          bao_tri.kiem_thu.test_mwg_result_contract
+          bao_tri.kiem_thu.test_telegram_faq
+          bao_tri.kiem_thu.test_telegram_bridge
+          bao_tri.kiem_thu.test_line_retirement -q
 
       - name: Verify cloud report API and calculation regressions
         env:

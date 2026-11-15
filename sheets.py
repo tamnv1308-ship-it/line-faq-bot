@@ -28,6 +28,7 @@ def get_client():
         json.loads(config.GOOGLE_SERVICE_ACCOUNT), scopes=SCOPES
     )
     _client = gspread.authorize(credentials)
+    _client.set_timeout(10)
     return _client
 
 

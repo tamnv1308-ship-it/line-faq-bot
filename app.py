@@ -360,9 +360,13 @@ handle_price = price_reply.install(app, reply_text, verify_price_note, reply_pri
 import tao_portal
 handle_tao = tao_portal.install(app, reply_text, config.ADMIN_USER_IDS)
 
+import telegram_faq
+handle_faq = telegram_faq.install(reply_text, sheets, owner=co_flow.PRIVATE_CO_OWNER,
+    admins=config.ADMIN_USER_IDS, username=telegram_bridge.settings()['username'], logger=app.logger)
+
 scheduler.add_job(notify_co, 'interval', seconds=1, id='co_result_notifications', max_instances=1)
 if telegram:
-    scheduler.add_job(lambda:telegram.drain((handle_summary,handle_co),app.logger),
+    scheduler.add_job(lambda:telegram.drain((handle_summary,handle_faq,handle_co),app.logger),
                       'interval',seconds=1,id='telegram_updates',max_instances=1)
     scheduler.add_job(telegram.cleanup,'interval',hours=1,id='telegram_cleanup',max_instances=1)
     scheduler.add_job(telegram.retire_co_buttons,'interval',seconds=2,id='telegram_co_buttons',max_instances=1)
@@ -379,7 +383,7 @@ def home():
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "price_command": "!gia-cards-v2"}, 200
+    return {"status": "ok", "price_command": "!gia-cards-v2", "faq_commands": "telegram-faq-v1"}, 200
 
 
 @app.route("/report-images/<filename>")
